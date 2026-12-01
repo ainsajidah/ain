@@ -1,0 +1,4 @@
+# Keep credentials out of the image build context; they are injected at runtime via env_file
+.env
+.git
+logs/*.log

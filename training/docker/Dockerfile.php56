@@ -7,3 +7,7 @@ RUN docker-php-ext-install mysql pdo pdo_mysql
 RUN sed -i 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf
 
 WORKDIR /var/www/html
+
+# DB connection settings (DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME) are NOT baked
+# into the image. docker-compose injects them at runtime from ../.env (env_file),
+# and config/config.php reads them with getenv().
